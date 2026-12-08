@@ -1,6 +1,6 @@
 # name: ECHO Navigation
 # about: UI Modifications to bring in the ECHO nav bar system to the top of the forums
-# version: 3.0.2
+# version: 3.1.0
 # authors: Nate Flood for ECHO Inc
 
 #icons
@@ -14,6 +14,17 @@ register_svg_icon "phone" if respond_to?(:register_svg_icon)
 
 # stylesheet
 register_asset "stylesheets/echo-nav.css"
+
+# Cookie consent (iubenda). Every *.echocommunity.org site loads the same embed, so a
+# visitor's choice (stored in a cookie on .echocommunity.org) carries across the main
+# site and the forum. It must be the first script on the page and must not be delayed
+# or rewritten: 'server:before-script-load' renders ahead of all of Discourse's own
+# scripts. The nonce keeps it working if Discourse's content security policy is on.
+# Decisions: ECHOInternational/echocommunity-privacy (private).
+register_html_builder('server:before-script-load') do |controller|
+	nonce = ContentSecurityPolicy.nonce_placeholder(controller.response.headers)
+	%(<script type="text/javascript" src="https://embeds.iubenda.com/widgets/807699af-6db6-11ee-8bfc-5ad8d8c564c0.js" nonce="#{nonce}"></script>)
+end
 
 # custom html
 register_html_builder('server:header') do |controller|
