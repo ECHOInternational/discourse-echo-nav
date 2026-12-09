@@ -133,6 +133,64 @@ body {
   margin-top: 0px;
 }
 
+/* Footer: mirrors www (ECHOcommunity app/assets/stylesheets/base.css.scss #footer): link colour, list indent, FAO badge sizing and the flex row. */
+.echocommunity_core #footer a {
+  color: #334049;
+}
+.echocommunity_core #footer nav ul {
+  margin: 0 0 10px 0;
+  padding-left: 40px;
+}
+.echocommunity_core #footer .endorsements {
+  text-align: right;
+}
+.echocommunity_core #footer .endorsements a {
+  display: inline-block;
+}
+.echocommunity_core #footer .endorsements a + a {
+  margin-left: 8px;
+}
+.echocommunity_core #footer .endorsements img {
+  height: 90px;
+  width: auto;
+}
+@media (min-width: 992px) {
+  .echocommunity_core #footer .footer-content {
+    display: flex;
+    align-items: flex-start;
+  }
+  .echocommunity_core #footer .footer-content > .about,
+  .echocommunity_core #footer .footer-content > nav,
+  .echocommunity_core #footer .footer-content > .endorsements {
+    float: none;
+  }
+  .echocommunity_core #footer .footer-content > .about {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+  .echocommunity_core #footer .footer-content > nav {
+    flex: 0 0 25%;
+  }
+  .echocommunity_core #footer .footer-content > .endorsements {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 767px) {
+  .echocommunity_core #footer nav h4 {
+    font-size: 16px;
+  }
+  .echocommunity_core #footer .endorsements a,
+  .echocommunity_core #footer .endorsements a + a {
+    margin: 0 0 6px 6px;
+  }
+  .echocommunity_core #footer .endorsements img {
+    height: 72px;
+  }
+}
+
 
 
 
