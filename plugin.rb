@@ -1,6 +1,6 @@
 # name: ECHO Navigation
 # about: UI Modifications to bring in the ECHO nav bar system to the top of the forums
-# version: 3.1.0
+# version: 3.1.1
 # authors: Nate Flood for ECHO Inc
 
 #icons
